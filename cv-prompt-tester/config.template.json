@@ -1,0 +1,8 @@
+{
+  "useClaudeApi": true,
+  "claudeApiKey": "sk-ant-YOUR_API_KEY_HERE",
+  "claudeModel": "claude-3-5-sonnet-20241022",
+  "openrouterApiKey": "sk-or-REDACTED",
+  "model": "openai/gpt-4o-mini",
+  "mock": false
+}

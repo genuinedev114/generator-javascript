@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cover Letter</title>
+    <style>
+      body { font-family: Arial, Helvetica, sans-serif; margin: 32px; color: #111; line-height: 1.6; }
+      .header { margin-bottom: 32px; }
+      .sender-info { margin-bottom: 24px; font-size: 14px; }
+      .date { margin-bottom: 24px; }
+      .recipient { margin-bottom: 24px; font-size: 14px; }
+      .greeting { margin-bottom: 16px; }
+      p { margin: 0 0 16px; text-align: justify; }
+      .closing { margin-top: 24px; margin-bottom: 32px; }
+      .signature { margin-top: 32px; }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="sender-info">
+        <strong><%= profile.name %></strong><br/>
+        <%= profile.email %><br/>
+        <%= profile.phone %><br/>
+        <%= profile.location %>
+      </div>
+      <div class="date">
+        <% const today = new Date(); %>
+        <% const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']; %>
+        <%= months[today.getMonth()] %> <%= today.getDate() %>, <%= today.getFullYear() %>
+      </div>
+      <div class="recipient">
+        <% if (coverLetter?.companyName) { %>
+          <%= coverLetter.companyName %><br/>
+        <% } %>
+        <% if (coverLetter?.hiringManager) { %>
+          <%= coverLetter.hiringManager %><br/>
+        <% } %>
+      </div>
+    </div>
+
+    <% if (coverLetter?.greeting) { %>
+      <div class="greeting"><%= coverLetter.greeting %></div>
+    <% } %>
+
+    <% if (coverLetter?.body) { %>
+      <% const paragraphs = Array.isArray(coverLetter.body) ? coverLetter.body : [coverLetter.body]; %>
+      <% paragraphs.forEach(function(para) { %>
+        <p><%= para %></p>
+      <% }); %>
+    <% } %>
+
+    <div class="closing">
+      <% if (coverLetter?.closing) { %>
+        <%= coverLetter.closing %>
+      <% } else { %>
+        Sincerely,
+      <% } %>
+    </div>
+
+    <div class="signature">
+      <%= profile.name %>
+    </div>
+  </body>
+</html>

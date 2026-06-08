@@ -1,0 +1,43 @@
+{
+  "name": "Alex Doe",
+  "email": "alex.doe@example.com",
+  "phone": "+1 555-555-5555",
+  "location": "Toronto, ON",
+  "summary": "Product-focused software engineer with 7+ years building web platforms.",
+  "skills": ["JavaScript", "TypeScript", "Node.js", "React", "PostgreSQL"],
+  "experience": [
+    {
+      "company": "Acme Co",
+      "role": "Senior Software Engineer",
+      "start": "2020",
+      "end": "Present",
+      "location": "Toronto, ON",
+      "highlights": [
+        "Led a team of 4 engineers building internal tools",
+        "Improved onboarding conversion by 18%"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "school": "University of Toronto",
+      "degree": "BSc Computer Science",
+      "start": "2012",
+      "end": "2016",
+      "location": "Toronto, ON"
+    }
+  ],
+  "linkedin": "https://linkedin.com/in/alexdoe",
+  "github": "https://github.com/alexdoe",
+  "telegram": "@alexdoe",
+  "languages": [
+    {
+      "language": "English",
+      "proficiency": "Native"
+    },
+    {
+      "language": "French",
+      "proficiency": "Intermediate"
+    }
+  ]
+}

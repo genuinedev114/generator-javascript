@@ -1,0 +1,25 @@
+{
+  "name": "cv-prompt-tester",
+  "version": "1.0.0",
+  "description": "Minimal CLI tool to test and iterate on CV generation prompts with PDF generation",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node test.js"
+  },
+  "keywords": [
+    "cv",
+    "prompt",
+    "openrouter",
+    "ai",
+    "pdf"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "puppeteer": "^23.10.3"
+  }
+}
+

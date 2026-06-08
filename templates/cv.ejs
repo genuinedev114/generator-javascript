@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AutoBid CV</title>
+    <style>
+      body { font-family: Arial, Helvetica, sans-serif; margin: 32px; color: #111; }
+      h1 { font-size: 24px; margin: 0 0 6px; }
+      h2 { font-size: 16px; margin: 18px 0 6px; }
+      p { margin: 0 0 8px; }
+      ul { margin: 6px 0 12px 18px; }
+      .meta { color: #555; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <h1><%= profile.name %></h1>
+    <% if (cvData?.title) { %>
+      <p style="font-weight: bold; margin: 0 0 8px;"><%= cvData.title %></p>
+    <% } %>
+    <p class="meta"><%= profile.email %> | <%= profile.phone %> | <%= profile.location %><% if (profile.linkedin) { %> | <a href="<%= profile.linkedin %>">LinkedIn</a><% } %><% if (profile.github) { %> | <a href="<%= profile.github %>">GitHub</a><% } %><% if (profile.telegram) { %> | <a href="https://t.me/<%= profile.telegram.replace('@', '') %>">Telegram</a><% } %></p>
+
+    <h2>Summary</h2>
+    <p><%= (cvData?.summary || cvSummary || profile.summary || "").trim() %></p>
+
+    <h2>Skills</h2>
+    <% if (cvData && cvData.skills && Array.isArray(cvData.skills) && cvData.skills.length > 0) { %>
+      <% cvData.skills.forEach(function(skillGroup) { %>
+        <% if (skillGroup.category && skillGroup.items) { %>
+          <p><strong><%= skillGroup.category %></strong><br/>
+          <%= (Array.isArray(skillGroup.items) ? skillGroup.items : [skillGroup.items]).join(", ") %></p>
+        <% } else if (typeof skillGroup === "string") { %>
+          <p><%= skillGroup %></p>
+        <% } %>
+      <% }); %>
+    <% } else if (profile.skills && profile.skills.length > 0) { %>
+      <p><%= profile.skills.join(", ") %></p>
+    <% } %>
+
+    <h2>Experience</h2>
+    <% if (cvData?.experiences && Array.isArray(cvData.experiences) && cvData.experiences.length > 0) { %>
+      <% cvData.experiences.forEach(function(job) { %>
+        <% if (job.role && job.company && job.period) { %>
+          <p><strong><%= job.role %></strong> — <%= job.company %><% if (job.location) { %>, <%= job.location %><% } %> (<%= job.period %>)</p>
+          <% if (Array.isArray(job.accomplishments) && job.accomplishments.length > 0) { %>
+            <ul>
+              <% job.accomplishments.forEach(function(item) { %>
+                <li><%= item %></li>
+              <% }); %>
+            </ul>
+          <% } %>
+        <% } %>
+      <% }); %>
+    <% } else { %>
+      <% profile.experience.forEach(function(job) { %>
+        <p><strong><%= job.role %></strong> — <%= job.company %> (<%= job.start %>–<%= job.end %>)</p>
+        <ul>
+          <% job.highlights.forEach(function(item) { %>
+            <li><%= item %></li>
+          <% }); %>
+        </ul>
+      <% }); %>
+    <% } %>
+
+    <h2>Education</h2>
+    <% profile.education.forEach(function(edu) { %>
+      <p><strong><%= edu.degree %></strong> — <%= edu.school %><% if (edu.location) { %>, <%= edu.location %><% } %> (<%= edu.start %>–<%= edu.end %>)</p>
+    <% }); %>
+
+    <% if (profile.languages && Array.isArray(profile.languages) && profile.languages.length > 0) { %>
+    <h2>Languages</h2>
+    <% profile.languages.forEach(function(lang) { %>
+      <p><strong><%= lang.language %></strong> — <%= lang.proficiency %></p>
+    <% }); %>
+    <% } %>
+  </body>
+</html>
